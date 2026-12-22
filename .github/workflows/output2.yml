@@ -1,0 +1,15 @@
+## any new issue opened, edited, or closed will trigger this workflow and will 
+# generate a info about that particular issue and output it to the workflow logs.
+name: Issue Information Workflow
+on:
+  issues:
+    types: [opened, edited, closed]
+jobs:
+  issue-info-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output issue information
+        shell: bash
+        run: |
+          echo 'ISSUE_CONTEXT:'
+          echo '${{ toJson(github.event.issue) }}'
